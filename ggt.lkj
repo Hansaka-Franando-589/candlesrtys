@@ -1,0 +1,21 @@
+<style>
+    body {
+        /* This is the new part for the background image */
+        background-image: url('your-image-url-here.jpg');
+        background-size: cover; /* This makes the image cover the entire background */
+        background-position: center; /* This centers the image */
+        background-repeat: no-repeat; /* This prevents the image from repeating */
+        background-attachment: fixed; /* This makes the background image static as you scroll */
+
+        /* Existing body styles */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: sans-serif;
+    }
+
+    /* ... all other existing CSS styles for candles, switches, etc. ... */
+</style>

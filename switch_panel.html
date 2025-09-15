@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candle Control</title>
+    <style>
+        body {
+        /* This is the new part for the background image */
+        background-image: url('gh.png');
+        background-size: cover; /* This makes the image cover the entire background */
+        background-position: center; /* This centers the image */
+        background-repeat: no-repeat; /* This prevents the image from repeating */
+        background-attachment: fixed; /* This makes the background image static as you scroll */
+
+        /* Existing body styles */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-family: sans-serif;
+    }
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #2196F3;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0b7dda;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #status {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        #reset-button {
+            background-color: #f44336;
+        }
+        #reset-button:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls-container">
+        <h1>Candle Lighting Ceremony</h1>
+        <p id="status">Ready to light the first candle.</p>
+        <button id="toggle-next-candle">Light Next Candle</button>
+        <button id="reset-button">Reset All Candles</button>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleButton = document.getElementById('toggle-next-candle');
+            const resetButton = document.getElementById('reset-button');
+            const statusText = document.getElementById('status');
+            const numCandles = 20;
+
+            function findNextUnlitCandle() {
+                for (let i = 0; i < numCandles; i++) {
+                    if (localStorage.getItem(`candleState-${i}`) !== 'on') {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+
+            function updateUI() {
+                const nextCandleIndex = findNextUnlitCandle();
+                if (nextCandleIndex === -1) {
+                    statusText.textContent = "All candles are lit!";
+                    toggleButton.disabled = true;
+                } else {
+                    statusText.textContent = `Ready to light Candle ${nextCandleIndex + 1}`;
+                    toggleButton.disabled = false;
+                }
+            }
+
+            toggleButton.addEventListener('click', () => {
+                const nextCandle = findNextUnlitCandle();
+                if (nextCandle !== -1) {
+                    localStorage.setItem(`candleState-${nextCandle}`, 'on');
+                }
+            });
+
+            resetButton.addEventListener('click', () => {
+                for (let i = 0; i < numCandles; i++) {
+                    localStorage.setItem(`candleState-${i}`, 'off');
+                }
+                updateUI();
+            });
+
+            window.addEventListener('storage', updateUI);
+            updateUI();
+        });
+    </script>
+</body>
+</html>
